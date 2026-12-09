@@ -1171,9 +1171,9 @@ const response = await fetch("https://api.paraspell.xyz/v2/x-transfer-batch", {
 	"transfers": [
 		{
 			"from": "Kusama",
-			"to": "Moonriver",
+			"to": "AssetHubKusama",
 			"currency": { "symbol": "KSM", "amount": "1" },
-			"recipient": "0x939229F9c6E2b97589c4a5A0B3Eb8664FFc00502"
+			"recipient": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"
 		},
 		{
 			"from": "Kusama",
