@@ -25,7 +25,7 @@ const response = await fetch("https://api.paraspell.xyz/v2/x-transfer", {
     })
 });
 
-const hash = await response.json();
+const hash = await response.text();
 
 //Received response is parsed to the call
 const callData = Binary.fromHex(hash)
@@ -651,17 +651,24 @@ const response = await fetch("https://api.paraspell.xyz/v2/evm-x-transfer", {
 **Example implementation:**
 ```ts
  import {
+    createPublicClient,
     createWalletClient,
     custom,
+    http,
     parseTransaction,
     type Hex,
     type WalletClient,
   } from 'viem';
-  import { mainnet, darwinia } from 'viem/chains';
+  import { darwinia } from 'viem/chains';
 
   const walletClient: WalletClient = createWalletClient({
-    chain: darwinia, 
+    chain: darwinia,
     transport: custom(window.ethereum),
+  });
+
+  const publicClient = createPublicClient({
+    chain: darwinia,
+    transport: http(),
   });
   const [account] = await walletClient.requestAddresses();
 
@@ -676,7 +683,7 @@ const response = await fetch("https://api.paraspell.xyz/v2/evm-x-transfer", {
       currency: { symbol: 'RING', amount: '10000' },
     }),
   });
-  const hex = (await res.json()) as Hex;
+  const hex = (await res.text()) as Hex;
 
   const parsed = parseTransaction(hex);
 
@@ -695,7 +702,7 @@ const response = await fetch("https://api.paraspell.xyz/v2/evm-x-transfer", {
   // Send with the explicit values
   const txHash = await walletClient.sendTransaction({
     account,
-    chain,
+    chain: darwinia,
     to: parsed.to ?? undefined,
     data: parsed.data,
     value: parsed.value,
