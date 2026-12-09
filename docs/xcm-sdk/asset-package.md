@@ -29,7 +29,6 @@ import {
   getNativeAssets,
   getOtherAssets,
   getAllAssetsSymbols,
-  getAssetDecimals,
   getParaId,
   getTChain,
   getAssetLocation,
@@ -63,7 +62,6 @@ getSupportedDestinations(TChain, CURRENCY)
 [
   "Acala",
   "BifrostPolkadot",
-  "ComposableFinance",
   "Hydration",
   "Pendulum"
 ]
