@@ -837,6 +837,8 @@ const builder = await Builder({
 ::: details **Possible output objects**
 
 ```
+success - Always present - true only when every executed leg succeeds
+dryRunError - Only present when success is false - { chainKind, chain, reason, subReason?, instructionIndex?, instruction? } describing the first failing leg
 origin - Always present
 destination - Present if origin doesn't fail
 hops - Always present - An array of chains that the transfer hops through (Empty if none)
@@ -849,6 +851,7 @@ hops - Always present - An array of chains that the transfer hops through (Empty
 
 ```json
 {
+  "success": true,
   "origin": {
     "success": true,
     "fee": "49373869690754320",
@@ -1003,6 +1006,36 @@ hops - Always present - An array of chains that the transfer hops through (Empty
 :::
 
 
+
+::: details Example of a failed dry-run output (1 DOT from Polkadot to AssetHubPolkadot)
+
+```json
+{
+  "success": false,
+  "dryRunError": {
+    "chainKind": "origin",
+    "chain": "Polkadot",
+    "reason": "LocalExecutionIncompleteWithError",
+    "subReason": "FailedToTransactAsset",
+    "instructionIndex": 0
+  },
+  "origin": {
+    "success": false,
+    "dryRunError": {
+      "reason": "LocalExecutionIncompleteWithError",
+      "subReason": "FailedToTransactAsset",
+      "instructionIndex": 0
+    },
+    "asset": { "symbol": "DOT", "isNative": true, "decimals": 10, "existentialDeposit": "10000000000" }
+  },
+  "hops": []
+}
+```
+
+Note there is no `destination` field: it is only present when the origin leg does not fail.
+
+:::
+
 ## Dry run preview
 
 By using preview (dryrun bypass), you can determine the outcome of a call using a hypothetical amount of a given currency. This effectively allows you to simulate and demonstrate calls with custom asset amounts without needing to own them.
@@ -1137,6 +1170,8 @@ const builder = await Builder({
 ::: details **Possible output objects**
 
 ```
+success - Always present - true only when every executed leg succeeds
+dryRunError - Only present when success is false - { chainKind, chain, reason, subReason?, instructionIndex?, instruction? } describing the first failing leg
 origin - Always present
 destination - Present if origin doesn't fail
 hops - Always present - An array of chains that the transfer hops through (Empty if none)
@@ -1148,6 +1183,7 @@ hops - Always present - An array of chains that the transfer hops through (Empty
 
 ```json
 {
+  "success": true,
   "origin": {
     "success": true,
     "fee": "1137942333",
